@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Quicksand:wght@300..700&display=swap');
+
+:root {
+  --bg-paper: #f4f4f2;
+  --mac-blue: #cbd7d7;
+  --ink-black: #050505;
+  --accent-red: #ff2a00;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink-black);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+  
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="24" viewBox="0 0 12 16"><path fill="%23ff2a00" stroke="%23050505" stroke-width="1" d="M1 1l10 10H6l-5 5V1z"/></svg>'), auto;
+
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+body::before {
+  content: "✦  ✧ \A   ✧  ✦"; 
+  white-space: pre;
+  position: fixed;
+  top: 20%;
+  left: 5%;
+  font-size: 5vw;
+  color: var(--accent-red);
+  font-family: 'Comfortaa', cursive;
+  font-weight: bold;
+  text-align: center;
+  z-index: -1; 
+  pointer-events: none; 
+  transform: rotate(-15deg);
+  opacity: 0.9;
+}
+
+body::after {
+  content: "(=^･ω･^=) \A ✦ ✧";
+  white-space: pre;
+  position: fixed;
+  top: 40%;
+  right: 5%;
+  font-size: 4vw;
+  color: var(--ink-black);
+  font-family: 'Comfortaa', cursive;
+  font-weight: bold;
+  text-align: center;
+  z-index: -1;
+  pointer-events: none;
+  transform: rotate(10deg);
+  opacity: 0.9;
+}
+
+.menu-bar {
+  width: 100%;
+  height: 28px;
+  background: #fff;
+  border-bottom: 2px solid var(--ink-black);
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  font-family: 'Comfortaa', cursive;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: fixed;
+  top: 0; z-index: 1000;
+  box-sizing: border-box;
+}
+
+.menu-bar a, .menu-bar span {
+  margin-right: 25px;
+  text-decoration: none;
+  color: var(--ink-black);
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="24" viewBox="0 0 12 16"><path fill="%23ff2a00" stroke="%23050505" stroke-width="1" d="M1 1l10 10H6l-5 5V1z"/></svg>'), pointer;
+}
+
+.menu-bar a:hover, .menu-bar a.active {
+  color: var(--accent-red);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 80px auto 40px auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.cmd-icon {
+  font-size: 5rem;
+  margin-right: 20px;
+  line-height: 1;
+  font-family: sans-serif;
+}
+
+.hero-title {
+  font-family: 'Comfortaa', cursive;
+  font-size: clamp(3rem, 8vw, 6rem); 
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 0.9;
+}
+
+.mac-window {
+  background-color: var(--mac-blue);
+  border: 2px solid var(--ink-black);
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 60px auto;
+  box-shadow: 8px 8px 0px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 10;
+}
+
+.title-bar {
+  height: 24px;
+  border-bottom: 2px solid var(--ink-black);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  background-image: linear-gradient(to bottom, transparent 40%, var(--ink-black) 40%, var(--ink-black) 60%, transparent 60%);
+  background-size: 100% 4px;
+}
+
+.close-box {
+  width: 14px;
+  height: 14px;
+  background-color: #fff;
+  border: 2px solid var(--ink-black);
+}
+
+.window-inner {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 40px;
+  
+  /* Using a sharp, straight-edged 4-point star to prevent blurring */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='rgba(255, 255, 255, 0.7)'%3E%3Cpath d='M12 0 L13.5 10.5 L24 12 L13.5 13.5 L12 24 L10.5 13.5 L0 12 L10.5 10.5 Z'/%3E%3C/svg%3E");
+  background-size: 30px 30px; /* Gives the sparkles nice breathing room */
+  background-position: center;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .window-inner.two-col { grid-template-columns: 1fr 1fr; }
+  .grid-layout { grid-template-columns: 1fr 1fr; }
+}
+
+.window-text-block h2 {
+  font-family: 'Comfortaa', cursive;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-top: 0;
+  line-height: 1.2;
+  background: #fff;
+  display: inline;
+  padding: 2px 5px;
+  border: 1px solid var(--ink-black);
+}
+
+.window-text-block p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-top: 20px;
+  background: #fff;
+  padding: 10px;
+  border: 1px solid var(--ink-black);
+}
+
+.quote-box {
+  background-color: white;
+  border: 2px solid var(--ink-black);
+  padding: 25px;
+  position: relative;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+  align-self: start;
+}
+
+.quote-label {
+  position: absolute;
+  top: -10px;
+  left: 15px;
+  background: white;
+  padding: 0 8px;
+  font-family: 'Comfortaa', cursive;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-left: 2px solid var(--ink-black);
+  border-right: 2px solid var(--ink-black);
+}
+
+.quote-box p {
+  color: #0000ee;
+  font-weight: bold;
+  margin: 0 0 20px 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.spectrum-bar {
+  height: 16px;
+  border: 2px solid var(--ink-black);
+  background: linear-gradient(to right, #ff2a00, #ff9500, #ffcc00, #4cd964, #5ac8fa, #007aff, #5856d6);
+}
+
+.editorial-section {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.editorial-section h3 {
+  font-family: 'Comfortaa', cursive;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 40px;
+}
+
+.flex-hobbies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.hobby-card {
+  background: #fff;
+  border: 2px solid var(--ink-black);
+  padding: 15px 30px;
+  font-family: 'Comfortaa', cursive;
+  font-weight: bold;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+}
+
+.project-media {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink-black);
+  box-sizing: border-box;
+  display: block;
+}
+
+/* --- Sparkle Animation (Added Section) --- */
+.sparkle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1; 
+}
+
+.sparkle {
+  position: absolute;
+  color: var(--accent-red);
+  font-family: 'Comfortaa', cursive;
+  font-size: 1.5rem;
+  opacity: 0;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
